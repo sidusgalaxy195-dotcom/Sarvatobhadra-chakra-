@@ -1,0 +1,35 @@
+html<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सर्वतोभद्र चक्र</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #f4f4f4; margin: 10px; }
+        .wrapper { overflow-x: auto; max-width: 100%; margin: 20px 0; }
+        .grid { display: grid; grid-template-columns: repeat(9, 45px); gap: 2px; justify-content: center; }
+        .box { width: 45px; height: 45px; background: white; border: 1px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; }
+        .header-box { background: #ff9933; color: white; }
+    </style>
+</head>
+<body>
+    <h2>सर्वतोभद्र चक्र (Mobile App)</h2>
+    <div class="wrapper">
+        <div class="grid" id="chakraGrid"></div>
+    </div>
+
+    <script>
+        // 81 खानों का सैंपल डेटा (यहाँ आप नक्षत्र और राशियों के नाम डालेंगे)
+        const gridContainer = document.getElementById('chakraGrid');
+        for (let i = 1; i <= 81; i++) {
+            const box = document.createElement('div');
+            box.className = 'box';
+            if (i <= 9 || i % 9 === 1 || i % 9 === 0 || i > 72) {
+                box.className += ' header-box'; // बाहरी बॉर्डर के लिए रंग
+            }
+            box.innerText = 'न' + i; // यहाँ डेटा डालें
+            gridContainer.appendChild(box);
+        }
+    </script>
+</body>
+  </html>
+  
